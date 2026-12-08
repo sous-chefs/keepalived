@@ -2,6 +2,13 @@
 
 This file is used to list changes made in each version of the keepalived cookbook.
 
+## [6.1.2](https://github.com/sous-chefs/keepalived/compare/v6.1.1...v6.1.2) (2026-12-08)
+
+
+### Bug Fixes
+
+* **ci:** grant PR title validation access ([56040be](https://github.com/sous-chefs/keepalived/commit/56040be1b09313f31569bf88622623e6728bb053))
+
 ## [6.1.1](https://github.com/sous-chefs/keepalived/compare/v6.1.0...v6.1.1) (2026-07-09)
 
 
