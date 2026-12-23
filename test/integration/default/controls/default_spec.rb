@@ -32,6 +32,7 @@ control 'is configured' do
 
   describe file('/etc/keepalived/conf.d/global_defs.conf') do
     its(:content) { should match(/enable_script_security/) }
+    its(:content) { should include 'script_user root' }
   end
 
   describe file('/etc/keepalived/conf.d/static_ipaddress.conf') do
@@ -56,6 +57,7 @@ control 'is configured' do
 
   describe file('/etc/keepalived/conf.d/00_keepalived_vrrp_script__chk_haproxy__.conf') do
     its(:content) { should match(/killall/) }
+    its(:content) { should include 'init_fail' }
     its(:content) { should match(/user root/) }
   end
 
@@ -63,6 +65,9 @@ control 'is configured' do
     its(:content) { should match(/virtual_router_id 1/) }
     its(:content) { should match(/state MASTER/) }
     its(:content) { should_not match(/authentication/) }
+    its(:content) { should include 'strict_mode false' }
+    its(:content) { should include 'smtp_alert false' }
+    its(:content) { should include 'check_unicast_src' }
   end
 
   describe file('/etc/keepalived/conf.d/keepalived_vrrp_instance__outside_network__.conf') do

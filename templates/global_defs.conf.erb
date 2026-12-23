@@ -94,4 +94,10 @@ global_defs {
 <% end -%>
 <% end -%>
 <% end -%>
+<% if @script_user -%>
+  script_user <%= @script_user %>
+<% end -%>
+<% if @enable_snmp_rfc -%>
+  enable_snmp_rfc
+<% end -%>
 }

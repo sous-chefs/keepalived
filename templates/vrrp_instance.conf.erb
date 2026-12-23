@@ -104,8 +104,8 @@ vrrp_instance <%= @instance_name %> {
 <% if @preempt_delay %>
   preempt_delay <%= @preempt_delay.to_s %>
 <% end %>
-<% if @strict_mode %>
-  strict_mode true
+<% unless @strict_mode.nil? %>
+  strict_mode <%= @strict_mode %>
 <% end %>
 
 <% if @version %>
@@ -118,8 +118,8 @@ vrrp_instance <%= @instance_name %> {
   notify_stop <%= @notify_stop.to_s %>
 <% end %>
 
-<% if @smtp_alert %>
-  smtp_alert true
+<% unless @smtp_alert.nil? %>
+  smtp_alert <%= @smtp_alert %>
 <% end %>
 <% if @notify_master %>
   notify_master <%= @notify_master.to_s %>
@@ -133,4 +133,27 @@ vrrp_instance <%= @instance_name %> {
 <% if @notify %>
   notify <%= @notify.to_s %>
 <% end %>
+<% { track_file: @track_file, track_process: @track_process, track_bfd: @track_bfd }.each do |keyword, entries| -%>
+<% next if entries.nil? || entries.empty? -%>
+  <%= keyword %> {
+<% entries.each do |entry| -%>
+    <%= entry %>
+<% end -%>
+  }
+<% end -%>
+<% if @check_unicast_src -%>
+  check_unicast_src
+<% end -%>
+<% if @unicast_fault_no_peer -%>
+  unicast_fault_no_peer
+<% end -%>
+<% if @unicast_ttl -%>
+  unicast_ttl <%= @unicast_ttl %>
+<% end -%>
+<% unless @notify_priority_changes.nil? -%>
+  notify_priority_changes <%= @notify_priority_changes %>
+<% end -%>
+<% if @notify_master_rx_lower_pri -%>
+  notify_master_rx_lower_pri <%= @notify_master_rx_lower_pri %>
+<% end -%>
 }

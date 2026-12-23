@@ -31,6 +31,7 @@ property :enable_snmp_rfcv3,                [true, false]
 property :enable_traps,                     [true, false]
 property :enable_script_security,           [true, false]
 property :extra_options,                    Hash
+property :script_user, String
 property :config_directory,                 String, default: '/etc/keepalived/conf.d'
 property :config_file,                      String, default: lazy { ::File.join(config_directory, 'global_defs.conf') }
 property :cookbook,                         String, default: 'keepalived'
@@ -41,6 +42,7 @@ action :create do
     source new_resource.source
     cookbook new_resource.cookbook
     variables(
+      script_user: new_resource.script_user,
       notification_email: new_resource.notification_email,
       notification_email_from: new_resource.notification_email_from,
       smtp_server: new_resource.smtp_server,

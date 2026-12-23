@@ -20,6 +20,7 @@ keepalived_global_defs 'global_defs' do
   vrrp_mcast_group6 'ff02::12'
   enable_traps true
   enable_script_security true
+  script_user 'root'
   extra_options global_defs_extra_options
   notifies :restart, 'service[keepalived]', :delayed
 end
@@ -45,6 +46,7 @@ keepalived_vrrp_sync_group 'VG_1' do
 end
 
 keepalived_vrrp_script 'chk_haproxy' do
+  init_fail true
   interval 2
   weight 50
   script '"/usr/bin/killall -0 haproxy"'
@@ -61,6 +63,9 @@ keepalived_vrrp_instance 'inside_network' do
   virtual_router_id 1
   priority 50
   interface node['network']['default_interface']
+  check_unicast_src true
+  strict_mode false
+  smtp_alert false
   unicast_peer %w( 10.120.13.1 )
   track_script %w( chk_haproxy )
   virtual_ipaddress %w( 192.168.4.92 )
@@ -169,7 +174,6 @@ end
 
 # clean up an instance
 keepalived_vrrp_instance 'obsolete_network' do
-  virtual_router_id 1
   action :delete
 end
 

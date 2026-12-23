@@ -4,7 +4,7 @@ provides :keepalived_virtual_server
 unified_mode true
 
 property :ip_address,               String, name_property: true
-property :real_servers,             Array, required: true
+property :real_servers,             Array, required: [:create]
 property :ip_family,                String, equal_to: %w( inet inet6 )
 property :delay_loop,               Integer
 property :lvs_sched,                String, equal_to: %w( rr wrr lc wlc lblc sh mh dh fo ovf lblcr sed nq )
