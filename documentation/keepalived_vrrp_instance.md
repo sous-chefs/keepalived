@@ -68,3 +68,21 @@ keepalived_vrrp_instance 'inside_network' do
   notifies :restart, 'service[keepalived]', :delayed
 end
 ```
+
+## Tracking and failover
+
+Use the directives supported by your installed version of Keepalived. Omit
+these settings to inherit daemon defaults. Define tracked objects before
+referencing them by name.
+
+- `track_file`, `track_process` and `track_bfd` each take an ordered array of
+  object names with optional arguments such as `['ready weight 2']`.
+- `check_unicast_src true` checks senders against the configured peers.
+  `unicast_fault_no_peer true` enters FAULT when unicast is configured
+  without peers. Use `unicast_ttl` (0 to 255) to set the hop limit.
+- `notify_master_rx_lower_pri` names the script for lower priority adverts
+  received as master. `notify_priority_changes` toggles priority events.
+- Explicit `false` for `strict_mode` or `smtp_alert` overrides a global
+  policy. Sync groups also honour `smtp_alert false`.
+- Authentication accepts string or symbol keys. Removing an instance
+  requires its name or custom configuration path, without a router ID.

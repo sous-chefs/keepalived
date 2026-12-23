@@ -5,7 +5,7 @@ unified_mode true
 
 property :instance_name,              String, name_property: true
 
-property :virtual_router_id,          Integer, required: true, equal_to: 0.upto(255).to_a
+property :virtual_router_id,          Integer, required: [:create], equal_to: 0.upto(255).to_a
 property :master,                     [true, false], default: false
 property :interface,                  String
 property :use_vmac,                   String
@@ -45,6 +45,14 @@ property :notify_backup,              String
 property :notify_fault,               String
 property :notify,                     String
 property :smtp_alert,                 [true, false]
+property :track_file, Array
+property :track_process, Array
+property :track_bfd, Array
+property :check_unicast_src, [true, false]
+property :unicast_fault_no_peer, [true, false]
+property :unicast_ttl, Integer, equal_to: 0.upto(255).to_a
+property :notify_priority_changes, [true, false]
+property :notify_master_rx_lower_pri, String
 property :config_directory,           String, default: '/etc/keepalived/conf.d'
 property :config_file,                String, default: lazy { ::File.join(config_directory, "keepalived_vrrp_instance__#{name}__.conf") }
 property :cookbook,                   String, default: 'keepalived'
@@ -55,6 +63,14 @@ action :create do
     source new_resource.source
     cookbook new_resource.cookbook
     variables(
+      track_file: new_resource.track_file,
+      track_process: new_resource.track_process,
+      track_bfd: new_resource.track_bfd,
+      check_unicast_src: new_resource.check_unicast_src,
+      unicast_fault_no_peer: new_resource.unicast_fault_no_peer,
+      unicast_ttl: new_resource.unicast_ttl,
+      notify_priority_changes: new_resource.notify_priority_changes,
+      notify_master_rx_lower_pri: new_resource.notify_master_rx_lower_pri,
       instance_name: new_resource.instance_name,
       notify_master: new_resource.notify_master,
       notify_backup: new_resource.notify_backup,
@@ -77,7 +93,7 @@ action :create do
       garp_master_refresh_repeat: new_resource.garp_master_refresh_repeat,
       priority: new_resource.priority,
       advert_int: new_resource.advert_int,
-      authentication: new_resource.authentication,
+      authentication: new_resource.authentication&.transform_keys(&:to_sym),
       virtual_ipaddress: new_resource.virtual_ipaddress,
       virtual_ipaddress_excluded: new_resource.virtual_ipaddress_excluded,
       virtual_routes: new_resource.virtual_routes,

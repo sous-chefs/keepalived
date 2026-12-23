@@ -3,7 +3,7 @@
 provides :keepalived_static_routes
 unified_mode true
 
-property :routes,           Array, required: true
+property :routes,           Array, required: [:create]
 property :config_directory, String, default: '/etc/keepalived/conf.d'
 property :config_file,      String, default: lazy { ::File.join(config_directory, 'static_routes.conf') }
 property :cookbook,         String, default: 'keepalived'

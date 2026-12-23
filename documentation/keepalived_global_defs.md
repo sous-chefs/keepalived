@@ -59,3 +59,9 @@ keepalived_global_defs 'global_defs' do
   notifies :restart, 'service[keepalived]', :delayed
 end
 ```
+
+## Script and monitoring defaults
+
+Use `script_user 'monitor ops'` to set the default user and optional group
+for scripts. Set `enable_snmp_rfc true` to enable RFC monitoring on builds
+with SNMP support. Both directives are omitted by default.

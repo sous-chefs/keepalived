@@ -48,3 +48,8 @@ keepalived_vrrp_script 'mongo-active' do
   notifies :restart, 'service[keepalived]', :delayed
 end
 ```
+
+## Startup behaviour
+
+Set `init_fail true` to assume failure until the script succeeds. Omit it
+to use Keepalived defaults. The script command is only required for creation.
