@@ -2,6 +2,13 @@
 
 This file is used to list changes made in each version of the keepalived cookbook.
 
+## [6.2.0](https://github.com/sous-chefs/keepalived/compare/v6.1.2...v6.2.0) (2026-12-23)
+
+
+### Features
+
+* extend VRRP tracking and notification controls ([#186](https://github.com/sous-chefs/keepalived/issues/186)) ([74c2279](https://github.com/sous-chefs/keepalived/commit/74c22794f06aba4a10f7fee31df0283add8fd077))
+
 ## [6.1.2](https://github.com/sous-chefs/keepalived/compare/v6.1.1...v6.1.2) (2026-12-21)
 
 
